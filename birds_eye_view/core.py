@@ -291,7 +291,9 @@ class OpenAIEmbeddor(PipelineStep):
                 if self.model not in self.index:
                     self.index[self.model] = {}
 
-                current_index = len(self.index[self.model])
+                # Count stored datasets, not index entries: duplicate texts in a
+                # batch are stored twice but keep a single index entry.
+                current_index = len(self.hdf5_file[self.model])
 
                 for text, embedding in zip(texts_to_embed, new_embeddings):
                     self.hdf5_file[f"{self.model}/{current_index}"] = embedding
